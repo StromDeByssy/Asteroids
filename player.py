@@ -35,13 +35,13 @@ class Player(CircleShape):
         self.shot_cd -= dt
 
         if keys[pygame.K_a]:
-            self.rotate(-0.1)
+            self.rotate(-dt)
         if keys[pygame.K_d]:
-            self.rotate(0.1)
+            self.rotate(dt)
         if keys[pygame.K_w]:
-            self.move(0.1)
+            self.move(dt)
         if keys[pygame.K_s]:
-            self.move(-0.1)
+            self.move(-dt)
         if keys[pygame.K_SPACE]:
             if self.shot_cd > 0:
                 pass

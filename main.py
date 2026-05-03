@@ -3,7 +3,7 @@ import sys
 from pygame.sprite import Group
 from pygame.time import Clock
 from asteroid import Asteroid
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT, FRAMERATE
 from logger import log_state, log_event
 from player import Player
 from asteroidfield import AsteroidField
@@ -60,8 +60,8 @@ def main():
             d.draw(screen)
 
         pygame.display.flip()
-        clock.tick(60)
-        dt = clock.tick(60) / 1000
+        clock.tick(FRAMERATE)
+        dt = clock.tick(FRAMERATE) / 1000
 
 if __name__ == "__main__":
     main()
