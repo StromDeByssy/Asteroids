@@ -25,6 +25,7 @@ def main():
 
     clock = pygame.time.Clock()
     dt = 0
+    score = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     asteroid_field = AsteroidField()
@@ -38,6 +39,7 @@ def main():
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                print(f"Your score: {score}")
                 return
 
         updatable.update(dt)
@@ -46,11 +48,13 @@ def main():
             if a.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
+                print(f"Your score: {score}")
                 sys.exit()
 
             for s in shots:
                 if a.collides_with(s):
                     log_event("asteroid_shot")
+                    score += 1
                     a.split()
                     s.kill()
 
